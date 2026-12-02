@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img alt="Bhushan Upwanshi, SDET. Test automation for web, API and event-driven systems." src="assets/banner-light.svg" width="100%">
+  <img alt="Bhushan Upwanshi, SDET. Test automation for web, API, event-driven systems and LLM features." src="assets/banner-light.svg" width="100%">
 </picture>
 
 <p>
@@ -9,14 +9,16 @@
   <a href="https://www.npmjs.com/package/playwright-standalone"><img alt="npm" src="https://img.shields.io/npm/v/playwright-standalone?style=flat-square&logo=npm&label=playwright-standalone&color=CB3837"></a>
 </p>
 
-I'm an SDET at Bajaj Finserv Health in Pune, with 2+ years testing health-insurance web platforms and the microservices behind them. Most of what I build is test automation in Playwright, TypeScript and Java that the team can trust to run on every release.
+I'm an SDET at Bajaj Finserv Health in Pune, with 2+ years testing health-insurance web platforms and the microservices behind them. Most of what I build is test automation the team can trust to run on every release: Playwright in JavaScript and REST Assured in Java at work, TypeScript and Python in my own projects. Lately that includes testing LLM features too, with RAG evaluation and LLM-as-judge.
 
 ## At work
 
 - Co-architected the move from Java/Selenium to Playwright + Node.js. Full regression went from **2 hours to 40 minutes**, so it now runs every release instead of every sprint.
 - Wrote the framework's helper layer: a click that waits for its API response, condition-based waits, soft assertions, and handlers for feature toggles and files. It removed the old suite's timing-based flaky failures, and other teams now use its DB, API and messaging modules.
-- Built API regression of **15,000+ data-driven validations across 5 microservices** in Java, TestNG and REST Assured.
+- Built API regression of **15,000+ data-driven validations across 5 microservices** in Java, TestNG and REST Assured, and **3,000+ data-driven UI validations** in Playwright.
 - Built a Kafka testing framework on my own in Jest and Node.js. Adding a new topic only takes a config entry.
+- Took a RAG knowledge portal from proof of concept to release with LangChain and ChromaDB. It answers questions over the squads' repos, work items and user journeys, and about **80% of the QA team** uses it. I built the ground-truth datasets that evaluate it (faithfulness, answer relevancy, context precision and recall), which got it to 70–80% accuracy.
+- Worked on the core design of an agentic QA kit: agents, skills and hooks that read an Azure DevOps work item, pull context from RAG and the database, and write test cases back onto the work item.
 - Write Azure DevOps YAML pipelines that run suites in parallel and in shards and publish Allure and CTRF reports. Production monitors for the main user flows raise ELK alerts when they fail.
 
 Here is how a Kafka test runs. The code stays at work, so this is only the pattern:
@@ -47,9 +49,17 @@ An npm package that runs Playwright suites without a test runner. Playwright rec
 
 A Playwright + TypeScript framework where the page objects don't import anything from a test runner. The same screens, locators and test data drive `@playwright/test` specs and runner-less journeys built on playwright-standalone. A build script fails if anything in `src/` imports the runner, so the separation can't quietly break. Tests run against Sauce Demo and the-internet.
 
-### In progress
+### [restassured-api-framework](https://github.com/BhushanUpwanshi/restassured-api-framework)
 
-**restassured-api-framework**: an API test framework in Java, REST Assured, TestNG and Maven, built against public demo APIs. It goes up here when CI is green.
+[![CI](https://github.com/BhushanUpwanshi/restassured-api-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/BhushanUpwanshi/restassured-api-framework/actions/workflows/ci.yml)
+
+An API test framework in Java 17, REST Assured, TestNG and Cucumber, built as a Maven library (`api-core`) that a separate test module consumes. ArchUnit fails the build if the framework picks up a test-runner dependency or if a layer reaches past the one beneath it. The framework's 129 unit tests run against WireMock with no network. The live suite is data-driven from per-environment JSON, runs in parallel with per-thread tokens and cleanup, and checks JSON schemas, response time, p95 latency and error rate. It runs in GitHub Actions and Jenkins, and in Docker for the offline suite.
+
+### [llm-eval-framework](https://github.com/BhushanUpwanshi/llm-eval-framework)
+
+[![CI (offline)](https://github.com/BhushanUpwanshi/llm-eval-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/BhushanUpwanshi/llm-eval-framework/actions/workflows/ci.yml)
+
+An LLM test framework in Python, DeepEval and pytest. It tests a sample support assistant with three parts: a RAG help-center bot, a multi-turn chatbot and a tool-calling agent. 44 goldens cover retrieval quality, correctness, safety and prompt injection, conversation, tool use and edge cases. The judge comes from a different model family than the app, so the model never grades its own answers. Cheap deterministic checks run first and fail the test before any judge quota is spent. 94 offline unit tests need no API keys, and a GitHub Actions gate fails a run whose scores drop below the baseline.
 
 ## Tools
 
@@ -58,6 +68,7 @@ A Playwright + TypeScript framework where the page objects don't import anything
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 
 **UI and API testing**<br/>
 ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square)
@@ -65,7 +76,17 @@ A Playwright + TypeScript framework where the page objects don't import anything
 ![REST Assured](https://img.shields.io/badge/REST_Assured-5B8C3A?style=flat-square)
 ![TestNG](https://img.shields.io/badge/TestNG-E34F26?style=flat-square)
 ![Jest](https://img.shields.io/badge/Jest-C21325?style=flat-square&logo=jest&logoColor=white)
+![Cucumber](https://img.shields.io/badge/Cucumber-23D96C?style=flat-square&logo=cucumber&logoColor=white)
+![WireMock](https://img.shields.io/badge/WireMock-6E4C9F?style=flat-square)
+![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
 ![Postman](https://img.shields.io/badge/Postman-FF6C37?style=flat-square&logo=postman&logoColor=white)
+
+**AI and LLM testing**<br/>
+![DeepEval](https://img.shields.io/badge/DeepEval-5A3FD9?style=flat-square)
+![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white)
+![ChromaDB](https://img.shields.io/badge/ChromaDB-FF6446?style=flat-square)
+![Langfuse](https://img.shields.io/badge/Langfuse-0A0A0A?style=flat-square)
+![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?style=flat-square&logo=anthropic&logoColor=white)
 
 **Messaging and data**<br/>
 ![Apache Kafka](https://img.shields.io/badge/Apache_Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white)
@@ -79,6 +100,7 @@ A Playwright + TypeScript framework where the page objects don't import anything
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/AKS-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
 ![Helm](https://img.shields.io/badge/Helm-0F1689?style=flat-square&logo=helm&logoColor=white)
+![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=flat-square&logo=jenkins&logoColor=white)
 ![Maven](https://img.shields.io/badge/Maven-C71A36?style=flat-square&logo=apachemaven&logoColor=white)
 
 **Reporting and monitoring**<br/>
