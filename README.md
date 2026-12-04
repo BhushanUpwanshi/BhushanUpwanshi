@@ -4,6 +4,7 @@
 </picture>
 
 <p>
+  <a href="https://bhushanupwanshi.vercel.app"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-bhushanupwanshi.vercel.app-111827?style=flat-square&logo=vercel&logoColor=white"></a>
   <a href="https://www.linkedin.com/in/bhushanupwanshi"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-bhushanupwanshi-0A66C2?style=flat-square"></a>
   <a href="mailto:shanupb9@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-shanupb9%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white"></a>
   <a href="https://www.npmjs.com/package/playwright-standalone"><img alt="npm" src="https://img.shields.io/npm/v/playwright-standalone?style=flat-square&logo=npm&label=playwright-standalone&color=CB3837"></a>
@@ -110,6 +111,6 @@ An LLM test framework in Python, DeepEval and pytest. It tests a sample support 
 
 ## Get in touch
 
-Open to SDET and QA automation roles in Pune or remote. The quickest way to reach me is [LinkedIn](https://www.linkedin.com/in/bhushanupwanshi) or [email](mailto:shanupb9@gmail.com).
+Open to SDET and QA automation roles in Pune or remote. My [portfolio](https://bhushanupwanshi.vercel.app) has these projects, my work at Bajaj Finserv Health and my resume in one place. The quickest way to reach me is [LinkedIn](https://www.linkedin.com/in/bhushanupwanshi) or [email](mailto:shanupb9@gmail.com).
 
 <sub>^..^</sub>
